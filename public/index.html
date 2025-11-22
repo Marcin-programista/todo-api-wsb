@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>TODO API – Menadżer Zadań</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <h1>Menadżer Zadań</h1>
+      <p class="subtitle">Prosta lista TODO oparta o REST API z zapisem do JSON</p>
+    </header>
+
+    <main class="app-main">
+      <section class="card card-form">
+        <h2>Dodaj nowe zadanie</h2>
+        <form id="task-form">
+          <div class="form-group">
+            <label for="title">Tytuł <span>*</span></label>
+            <input type="text" id="title" name="title" placeholder="Np. Zrobić zakupy" required />
+          </div>
+          <div class="form-group">
+            <label for="description">Opis</label>
+            <textarea id="description" name="description" rows="3" placeholder="Dodatkowe informacje"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Dodaj zadanie</button>
+          <p class="form-hint">Pola oznaczone * są wymagane.</p>
+          <p id="form-error" class="error-message hidden"></p>
+        </form>
+      </section>
+
+      <section class="card card-list">
+        <div class="card-list-header">
+          <h2>Twoje zadania</h2>
+          <button id="refresh-btn" class="btn btn-secondary">Odśwież</button>
+        </div>
+        <div id="tasks-container" class="tasks-container">
+          <p class="empty-info">Brak zadań. Dodaj pierwsze zadanie powyżej. 🎯</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Backend: <code>GET/POST/PUT /tasks</code> · <code>GET /health</code></span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
